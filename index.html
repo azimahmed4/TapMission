@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="A simple tap counter with missions. Tap the circle or press Count to go up.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315803d'/%3E%3Cpath d='M32 18v28M18 32h28' stroke='white' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+  <title>TapMission</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+  <main class="page">
+    <header>
+      <h1>TapMission</h1>
+      <p>Tap the circle or press Count to go up. Reach each target to finish the mission. Press and hold to count fast.</p>
+    </header>
+
+    <section class="card">
+      <div class="card-top">
+        <span class="mission-label" id="missionLabel">Mission <strong>1</strong> of 7</span>
+        <button class="sound-btn" id="soundBtn" type="button" aria-label="Turn sound off" aria-pressed="true" title="Sound on / off">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6.5 9H3v6h3.5L11 19z" fill="currentColor" stroke="none"/>
+            <path class="waves" d="M14.5 9.5a4 4 0 0 1 0 5M17 7a7.4 7.4 0 0 1 0 10"/>
+            <path class="slash" d="M4 4l16 16"/>
+          </svg>
+        </button>
+      </div>
+
+      <button class="display" id="display" type="button" aria-label="Tap to count up">
+        <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+          <circle class="track" cx="100" cy="100" r="90"></circle>
+          <circle class="prog" id="ringProg" cx="100" cy="100" r="90"></circle>
+        </svg>
+        <span class="count-wrap">
+          <span class="count" id="count" aria-live="polite">0</span>
+          <span class="tap-text">Tap to count</span>
+        </span>
+      </button>
+
+      <p class="milestone" id="milestone">Mission: reach <b>10</b> &mdash; <b>10</b> to go.</p>
+
+      <div class="ladder" id="ladder"></div>
+
+      <div class="step-row">
+        <span class="step-label" id="stepLabel">Step</span>
+        <div class="segmented" role="group" aria-labelledby="stepLabel">
+          <button type="button" class="active" data-step="1" aria-pressed="true">+1</button>
+          <button type="button" data-step="5" aria-pressed="false">+5</button>
+          <button type="button" data-step="10" aria-pressed="false">+10</button>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn" id="minusBtn" type="button" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>
+          Minus
+        </button>
+        <button class="btn primary" id="plusBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Count
+        </button>
+        <button class="btn" id="resetBtn" type="button" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/></svg>
+          Reset
+        </button>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><span class="value" id="statProgress">0%</span><span class="name">Mission progress</span></div>
+        <div class="stat"><span class="value" id="statTaps">0</span><span class="name">Total taps</span></div>
+        <div class="stat"><span class="value" id="statPeak">0</span><span class="name">Highest count</span></div>
+      </div>
+    </section>
+
+    <p class="keys">Keyboard: <kbd>Space</kbd> or <kbd>&uarr;</kbd> count up &middot; <kbd>&darr;</kbd> count down &middot; <kbd>R</kbd> reset</p>
+  </main>
+
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="popupTitle" hidden>
+    <div class="popup">
+      <div class="check-circle" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>
+      </div>
+      <h2 id="popupTitle">Mission Completed!</h2>
+      <p id="popupText">You reached <b>10</b>. Good work.</p>
+      <button class="btn primary" id="continueBtn" type="button">Continue</button>
+    </div>
+  </div>
+
+  <script src="assets/script.js"></script>
+</body>
+</html>
